@@ -1,5 +1,54 @@
-<section class="container mx-auto my-10 max-w-3xl rounded-2xl border border-dashed border-gray-300 p-8 text-center">
-  <p class="text-4xl">🚧</p>
-  <h1 class="mt-2 text-2xl font-bold text-gray-800">Checkout</h1>
-  <p class="mt-2 text-gray-500">Not built yet — see <code>TODO(payment)</code> in <code>checkout.component.ts</code></p>
-</section>
+@if (cart.error()) {
+  <section class="container mx-auto px-4 py-16 text-center">
+    <p class="text-gray-500">We couldn't load your cart.</p>
+    <button type="button" class="mt-4 rounded-full bg-primary-600 px-6 py-3 font-semibold text-white hover:bg-primary-700" (click)="cart.reload()">
+      Try again
+    </button>
+  </section>
+} @else if (cartData(); as data) {
+  <section class="container mx-auto px-4 py-8">
+    <nav class="mb-6 flex items-center gap-2 text-sm text-gray-500">
+      <a routerLink="/" class="transition-colors hover:text-primary-600">Home</a>
+      <span>/</span>
+      <a routerLink="/cart" class="transition-colors hover:text-primary-600">Cart</a>
+      <span>/</span>
+      <span class="font-medium text-gray-800">Checkout</span>
+    </nav>
+
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="flex size-12 items-center justify-center rounded-xl bg-primary-600 text-white">
+          <i class="fa-solid fa-receipt text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900 md:text-4xl">Complete Your Order</h1>
+          <p class="text-gray-500">Review your items and complete your purchase</p>
+        </div>
+      </div>
+      <a routerLink="/cart" class="hidden items-center gap-2 text-primary-600 transition-colors hover:text-primary-700 sm:flex">
+        <i class="fa-solid fa-arrow-left"></i> Back to Cart
+      </a>
+    </div>
+
+    <div class="mt-8 grid items-start gap-6 lg:grid-cols-3">
+      <div class="space-y-6 lg:col-span-2">
+        <app-shipping-form (submitted)="onAddress($event)" />
+        <app-payment-method-picker [(selected)]="method" />
+      </div>
+
+      <div class="lg:sticky lg:top-24">
+        <app-order-summary [lines]="data.products" [total]="data.totalCartPrice" [busy]="placing()" (placeOrder)="submit()" />
+      </div>
+    </div>
+  </section>
+} @else if (!cart.isLoading()) {
+  <app-empty-state
+    icon="cart-shopping"
+    title="Your cart is empty"
+    message="Add some products to your cart before checking out."
+  >
+    <a routerLink="/products" class="rounded-full bg-primary-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-700">
+      Start Shopping →
+    </a>
+  </app-empty-state>
+}
