@@ -6,29 +6,7 @@ import {CategoryService} from '../../services/category.service';
 import {rxResource} from '@angular/core/rxjs-interop';
 import {CategoryCardComponent} from '../../components/category-card/category-card.component';
 
-/**
- * 🎯 TODO(categories) — Categories
- *
- * Objective
- *   A grid of all categories.
- *
- * What the demo (https://freshcart-route.vercel.app) looks like
- *   - Green header "All Categories" / "Browse our wide range of product categories".
- *   - 5 columns of <app-category-card> (large image + name).
- *
- * Done when
- *   - A card opens /categories/:id.
- *
- * Endpoints
- *   - GET /categories
- *
- * Concepts you'll practice
- *   - Card component reuse
- *
- * Do first: TODO(categories-1)
- *
- * Stuck? ask "hint for TODO(categories)" · done? ask "review TODO(categories)".
- */
+/** Categories (route /categories): a grid of category cards, each linking to /categories/:id. */
 @Component({
   imports: [
     PageHeaderComponent,
